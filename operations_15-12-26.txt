@@ -618,4 +618,79 @@ Company> db.Employee.find()
     Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ]
   }
 ]
+Company> db.Employee.find({$expr:{$gt:[{$size:"$Hobbies"},1]}})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ]
+  }
+]
+Company> db.Employee.find({$expr:{$gt:[{$size:"$Hobbies"},2]}})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  }
+]
+Company> db.Employee.find({$expr:{$gt:[{$size:"$Hobbies"},3]}})
+
 Company>
