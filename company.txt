@@ -1,0 +1,410 @@
+Company> db.createCollection('Employee')
+{ ok: 1 }
+Company> show dbs
+Company    8.00 KiB
+admin     40.00 KiB
+config   104.00 KiB
+local     64.00 KiB
+Company> show collections
+Employee
+Company> db.Department.insertOne({id:101,Name:'Atharv'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b1b8855a898eceac5735189')
+}
+Company> show collections
+Department
+Employee
+Company> db.Department.find()
+[
+  {
+    _id: ObjectId('6b1b8855a898eceac5735189'),
+    id: 101,
+    Name: 'Atharv'
+  }
+]
+Company> db.Department.insertOne({id:101,Name:'hi'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b1b8942a898eceac573518a')
+}
+Company> db.Department.find()
+[
+  {
+    _id: ObjectId('6b1b8855a898eceac5735189'),
+    id: 101,
+    Name: 'Atharv'
+  },
+  { _id: ObjectId('6b1b8942a898eceac573518a'), id: 101, Name: 'hi' }
+]
+Company> db.Employee.insertMany(
+... {id:1,Name:'Atharv'}
+... {id:2,Name:'emp2'}
+Uncaught:
+SyntaxError: Unexpected token, expected "," (3:0)
+
+  1 | db.Employee.insertMany(
+  2 | {id:1,Name:'Atharv'}
+> 3 | {id:2,Name:'emp2'}
+    | ^
+  4 |
+
+Company> db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+... db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+Uncaught:
+SyntaxError: Unexpected token, expected "," (2:0)
+
+  1 | db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+> 2 | db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+    | ^
+  3 |
+
+Company> db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+...
+...
+...
+... db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+Uncaught:
+SyntaxError: Unexpected token, expected "," (5:0)
+
+  3 |
+  4 |
+> 5 | db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'}
+    | ^
+  6 |
+
+Company> db.Employee.insertMany( {id:1,Name:'Atharv'}, {id:2,Name:'emp2'} )
+MongoInvalidArgumentError: Argument "docs" must be an array of documents
+Company> db.Employee.insertMany( {},{id:1,Name:'Atharv'}, {id:2,Name:'emp2'} )
+MongoInvalidArgumentError: Argument "docs" must be an array of documents
+Company> db.Employee.insertMany( [{},{id:1,Name:'Atharv'}, {id:2,Name:'emp2'}] )
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1b8b06a898eceac573518b'),
+    '1': ObjectId('6b1b8b06a898eceac573518c'),
+    '2': ObjectId('6b1b8b06a898eceac573518d')
+  }
+}
+Company> db.Employee.find()
+[
+  { _id: ObjectId('6b1b8b06a898eceac573518b') },
+  { _id: ObjectId('6b1b8b06a898eceac573518c'), id: 1, Name: 'Atharv' },
+  { _id: ObjectId('6b1b8b06a898eceac573518d'), id: 2, Name: 'emp2' }
+]
+Company> db.Employee.insertMany([{id:4,Name:'name1',age:10,add:{city:'sangli',pin:416416}},
+... {id:5,Name:'name2',age:15,add:{city:'kolhapur',pin:416011}},
+... {id:6,Name:'name3',age:20,add:{city:'satara',pin:734873}}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1b8daaa898eceac573518e'),
+    '1': ObjectId('6b1b8daaa898eceac573518f'),
+    '2': ObjectId('6b1b8daaa898eceac5735190')
+  }
+}
+Company> db.Employee.find()
+[
+  { _id: ObjectId('6b1b8b06a898eceac573518b') },
+  { _id: ObjectId('6b1b8b06a898eceac573518c'), id: 1, Name: 'Atharv' },
+  { _id: ObjectId('6b1b8b06a898eceac573518d'), id: 2, Name: 'emp2' },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 10,
+    add: { city: 'sangli', pin: 416416 }
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 }
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 20,
+    add: { city: 'satara', pin: 734873 }
+  }
+]
+Company> db.Employee.find(id:4)
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:19)
+
+> 1 | db.Employee.find(id:4)
+    |                    ^
+  2 |
+
+Company> db.Employee.find(id)
+ReferenceError: id is not defined
+Company> db.Employee.find({id:4})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 10,
+    add: { city: 'sangli', pin: 416416 }
+  }
+]
+Company> db.Employee.updateOne({id:4},{$set:{age:12}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.find({id:4})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 }
+  }
+]
+Company> db.Employee.find({id:6})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 20,
+    add: { city: 'satara', pin: 734873 }
+  }
+]
+Company> db.Employee.updateOne({id:6},{$set:{age:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.find({id:6})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 }
+  }
+]
+Company> db.Employee.updateMany({$set:{salary:50000})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:43)
+
+> 1 | db.Employee.updateMany({$set:{salary:50000})
+    |                                            ^
+  2 |
+
+Company> db.Employee.updateMany({$set:{salary:50000}})
+MongoInvalidArgumentError: Update document requires atomic operators
+Company> db.Employee.updateMany({},{$set:{salary:50000}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 6,
+  modifiedCount: 6,
+  upsertedCount: 0
+}
+Company> db.Employee.find()
+[
+  { _id: ObjectId('6b1b8b06a898eceac573518b'), salary: 50000 },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000
+  }
+]
+Company> db.Employee.updateOne({id:6},{$set:{idcards:{hasPan:true,hasAdhar:true}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.find({id:6})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true }
+  }
+]
+Company> show dbs
+Company  144.00 KiB
+admin     40.00 KiB
+config   100.00 KiB
+local     64.00 KiB
+Company> db.Employee.find({'idcards.hasPan':false})
+
+Company> db.Employee.find({{idcards{hasPan:false}})
+Uncaught:
+SyntaxError: Unexpected token (1:18)
+
+> 1 | db.Employee.find({{idcards{hasPan:false}})
+    |                   ^
+  2 |
+
+Company> db.Employee.find({{idcards{hasPan:false}}})
+Uncaught:
+SyntaxError: Unexpected token (1:18)
+
+> 1 | db.Employee.find({{idcards{hasPan:false}}})
+    |                   ^
+  2 |
+
+Company> db.Employee.updateMany({},{$set:{hobby:'sing'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 6,
+  modifiedCount: 6,
+  upsertedCount: 0
+}
+Company> db.Employee.find({hobby:'sing'})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({hobby:'sing'}).count()
+6
+Company> db.Employee.find({salary:{$gt:1000}})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company>
