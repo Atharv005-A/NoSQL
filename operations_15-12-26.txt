@@ -1,0 +1,621 @@
+C:\Users\Atharv>mongosh
+Current Mongosh Log ID: 6b20d66487bc1cc9da735188
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.7
+Using MongoDB:          9.0.8
+Using Mongosh:          2.5.7
+mongosh 2.14.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-10T11:21:28.567+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+Company  140.00 KiB
+admin     40.00 KiB
+config    36.00 KiB
+local     64.00 KiB
+test> use Company
+switched to db Company
+Company> show collections
+Department
+Employee
+Company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({Age:{$gte:15,$lte:30}})
+
+Company> db.Employee.find({Age:{$gte:15,$lte:30}})
+
+Company> db.Employee.find({age:{$gte:15,$lte:30}})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({$and:[{age:22},{Name:"name3"}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({$or:[{age:22},{Name:"Atharv"}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({$nor:[{age:22},{Name:"Atharv"}]}).pretty()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({}).skip(2).limit(3)
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({}).sort({salary:1})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({}).sort({salary:-1})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({}).sort({age:-1})
+[
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({}).sort({age:1})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing'
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.aggregate([{$group:{_id:"$Name",count:{$sum:1}}}])
+[
+  { _id: 'name2', count: 1 },
+  { _id: 'Atharv', count: 1 },
+  { _id: null, count: 1 },
+  { _id: 'emp2', count: 1 },
+  { _id: 'name3', count: 1 },
+  { _id: 'name1', count: 1 }
+]
+Company> db.Employee.aggregate([{$group:{_id:"$age",count:{$sum:1}}}])
+[
+  { _id: 12, count: 1 },
+  { _id: null, count: 3 },
+  { _id: 15, count: 1 },
+  { _id: 22, count: 1 }
+]
+Company> db.Employee.updateMany({$push:{Hobbies:["dancing","singing","basketball"]}})
+MongoInvalidArgumentError: Update document requires atomic operators
+Company> db.Employee.updateMany({},{$push:{Hobbies:["dancing","singing","basketball"]}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 6,
+  modifiedCount: 6,
+  upsertedCount: 0
+}
+Company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  }
+]
+Company> db.Employee.updateOne({id:6},{$push:{Hobbies:"badminton"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ]
+  }
+]
+Company> db.Employee.updateMany({name:{$in:['Atharv','name1','name2']}},{$push:{Hobbies:{$each:["drawing","skating"]}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+Company> db.Employee.updateMany({name:{$in:['Atharv','name1','name2']}},{$push:{Hobbies:{$each:['drawing','skating']}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+Company> db.Employee.updateMany({Name:{$in:['Atharv','name1','name2']}},{$push:{Hobbies:{$each:['drawing','skating']}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+Company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ]
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ]
+  }
+]
+Company>
