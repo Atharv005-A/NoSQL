@@ -1,0 +1,351 @@
+
+test> show dbs
+Company  144.00 KiB
+admin     40.00 KiB
+config    36.00 KiB
+local     64.00 KiB
+test> use Company
+switched to db Company
+Company> db.Employee.updateOne({Name:"Atharv"}),{$set{DOJ:new Date('2025-11-20')}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:44)
+
+> 1 | db.Employee.updateOne({Name:"Atharv"}),{$set{DOJ:new Date('2025-11-20')}})
+    |                                             ^
+  2 |
+
+Company> db.Employee.updateOne({ Name: "Atharv" }, { $set: { DOJ: new Date('2025-11-20') } })
+...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.find({Name:"Atharv"})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2025-11-20T00:00:00.000Z')
+  }
+]
+Company> db.Employee.updateMany({},{$set:{DOJ:new Date()}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 6,
+  modifiedCount: 6,
+  upsertedCount: 0
+}
+Company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  }
+]
+Company> db.Employee.updateOne({id:1},{$set:{DOJ:new Date('2025-03-04')}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.updateOne({id:2},{$set:{DOJ:new Date('2025-01-14')}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Company> db.Employee.updateOne({id:3},{$set:{DOJ:new Date('2025-12-14')}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+Company> db.Employee.find({DOJ}{$gt:new Date('2025-01-01')}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:22)
+
+> 1 | db.Employee.find({DOJ}{$gt:new Date('2025-01-01')}})
+    |                       ^
+  2 |
+
+Company> db.Employee.find({DOJ},{$gt:new Date('2025-01-01')}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:51)
+
+> 1 | db.Employee.find({DOJ},{$gt:new Date('2025-01-01')}})
+    |                                                    ^
+  2 |
+
+Company> db.Employee.find({DOJ},{$gt:new Date('2025-01-01')})
+ReferenceError: DOJ is not defined
+Company> db.Employee.find({DOJ:{$gt:new Date('2025-01-01')}})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518b'),
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2025-03-04T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2025-01-14T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518e'),
+    id: 4,
+    Name: 'name1',
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac573518f'),
+    id: 5,
+    Name: 'name2',
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    _id: ObjectId('6b1b8daaa898eceac5735190'),
+    id: 6,
+    Name: 'name3',
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    salary: 50000,
+    idcards: { hasPan: true, hasAdhar: true },
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  }
+]
+Company> db.Employee.find({DOJ:{$lt:new Date('2026-01-01')}})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2025-03-04T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518d'),
+    id: 2,
+    Name: 'emp2',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2025-01-14T00:00:00.000Z')
+  }
+]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:1,age:1,salary:1:_id:1})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:83)
+
+> 1 | db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:1,age:1,salary:1:_id:1})
+    |                                                                                    ^
+  2 |
+
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:1,age:1,salary:1,_id:1})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    Name: 'Atharv',
+    salary: 50000
+  }
+]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:1,age:1,salary:1,_id:0})
+[ { Name: 'Atharv', salary: 50000 } ]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:1,hobby:1,salary:1,_id:0})
+[ { Name: 'Atharv', salary: 50000, hobby: 'sing' } ]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:2,hobby:2,salary:2,_id:0})
+[ { Name: 'Atharv', salary: 50000, hobby: 'sing' } ]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:-1,hobby:-1,salary:-1,_id:0})
+[ { Name: 'Atharv', salary: 50000, hobby: 'sing' } ]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:-1,hobby:-1,salary:-1,_id:-1})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:-1,hobby:-1,salary:-1,_id:-2})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:-1,hobby:-1,salary:-1,_id:2})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing'
+  }
+]
+Company> db.Employee.find({_id: ObjectId('6b1b8b06a898eceac573518c')},{Name:0,hobby:0,salary:0,_id:0})
+[
+  {
+    id: 1,
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2025-03-04T00:00:00.000Z')
+  }
+]
+Company> db.Employee.find({},{Name:0,hobby:0,salary:0,_id:0})
+[
+  {
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    id: 1,
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2025-03-04T00:00:00.000Z')
+  },
+  {
+    id: 2,
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ] ],
+    DOJ: ISODate('2025-01-14T00:00:00.000Z')
+  },
+  {
+    id: 4,
+    age: 12,
+    add: { city: 'sangli', pin: 416416 },
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    id: 5,
+    age: 15,
+    add: { city: 'kolhapur', pin: 416011 },
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  },
+  {
+    id: 6,
+    age: 22,
+    add: { city: 'satara', pin: 734873 },
+    idcards: { hasPan: true, hasAdhar: true },
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'badminton' ],
+    DOJ: ISODate('2026-12-16T04:18:13.901Z')
+  }
+]
+Company> db.Employee.deleteOne({id:2})
+{ acknowledged: true, deletedCount: 1 }
+Company> db.Employee.find({Name:{$regex:/^A/}})
+[
+  {
+    _id: ObjectId('6b1b8b06a898eceac573518c'),
+    id: 1,
+    Name: 'Atharv',
+    salary: 50000,
+    hobby: 'sing',
+    Hobbies: [ [ 'dancing', 'singing', 'basketball' ], 'drawing', 'skating' ],
+    DOJ: ISODate('2025-03-04T00:00:00.000Z')
+  }
+]
+Company> db.Employee.find({Name:{$regex:/$A/}})
+
+Company> db.Employee.find({Name:{$regex:/$e/}})
+
+Company> db.Employee.find({Name:{$regex:/$v/}})
+
+Company>
